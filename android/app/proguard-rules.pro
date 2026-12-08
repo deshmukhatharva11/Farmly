@@ -14,6 +14,7 @@
 # OkHttp (used by http package)
 -dontwarn okhttp3.**
 -dontwarn okio.**
+-dontwarn com.google.android.play.core.**
 
 # Keep JSON parsing models
 -keepattributes Signature

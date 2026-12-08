@@ -162,7 +162,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       final GoogleSignInAccount? account = await GoogleSignIn.instance.authenticate();
       
       if (account == null) {
-        // User canceled
         debugPrint('[GoogleLogin] User canceled sign-in');
         setState(() => _isLoading = false);
         return;
@@ -180,23 +179,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       setState(() => _isLoading = false);
 
       if (result['success'] == true) {
-        debugPrint('[GoogleLogin] Backend login successful');
         ref.invalidate(userProfileProvider);
         ref.invalidate(scanHistoryApiProvider);
         Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
       } else {
-        debugPrint('[GoogleLogin] Backend returned error: ${result['message']}');
         setState(() {
           _errorMessage = result['message'] ?? 'Google Login failed';
         });
       }
-    } catch (e, stack) {
-      debugPrint('[GoogleLogin] Error: $e');
-      debugPrint('[GoogleLogin] Stack: $stack');
+    } catch (e) {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Google Sign In Error: ${e.toString().length > 80 ? e.toString().substring(0, 80) : e}';
+        _errorMessage = 'Google Sign In Error: $e';
       });
     }
   }

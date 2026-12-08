@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/theme/app_theme.dart';
@@ -27,12 +28,12 @@ void main() async {
   // Initialize Google Sign In for v7+
   // clientId is used by web/iOS; serverClientId is Android-only (ID token exchange).
   try {
-    const String googleClientId =
-        '988428256412-vqatag4is8gkocsvceneqtkdsennlsbt.apps.googleusercontent.com';
+    const String webClientId =
+        '988428256412-k1cl1k58nf6iu9plkah61liuunfi0n70.apps.googleusercontent.com';
 
     await GoogleSignIn.instance.initialize(
-      clientId: googleClientId,
-      serverClientId: kIsWeb ? null : googleClientId, // serverClientId not supported on Web
+      clientId: kIsWeb ? webClientId : null,
+      serverClientId: kIsWeb ? null : webClientId,
     );
     debugPrint('Google Sign In initialized successfully');
   } catch (e) {
